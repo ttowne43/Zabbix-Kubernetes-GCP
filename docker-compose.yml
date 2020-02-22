@@ -9,6 +9,15 @@ services:
       MYSQL_ROOT_PASSWORD: zabbix
 #    volumes:
 #      - /home/vagrant/mysql-data:/var/lib/mysql
+  zabbix-server-agent:
+    image: zabbix/zabbix-agent:alpine-4.4-latest
+    container_name: zabbix-server-agent
+    environment:
+      ZBX_HOSTNAME: "Zabbix server"
+      ZBX_SERVER_HOST: "zabbix-server"
+    ports:
+      - "10050:10050"
+
   zabbix-server:
     image: zabbix/zabbix-server-mysql:alpine-4.4-latest
     container_name: zabbix-server
@@ -20,14 +29,10 @@ services:
       - '10051:10051'
     links:
       - zabbix-mysql
+      - zabbix-server-agent
     depends_on:
       - zabbix-mysql
-  zabbix-agent:
-    image: zabbix/zabbix-agent:alpine-4.4-latest
-    ports:
-      - "10050:10050"
-    links:
-      - zabbix-server:zabbix-server
+      - zabbix-server-agent
 
   zabbix-web:
     image: zabbix/zabbix-web-nginx-mysql:alpine-4.4-latest
