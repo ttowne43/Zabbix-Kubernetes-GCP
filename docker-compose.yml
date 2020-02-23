@@ -37,6 +37,8 @@ services:
   zabbix-web:
     image: zabbix/zabbix-web-nginx-mysql:alpine-4.4-latest
     container_name: zabbix-web
+    deploy:
+      replicas: 3
     environment:
       DB_SERVER_HOST: zabbix-mysql
       MYSQL_USER: root
