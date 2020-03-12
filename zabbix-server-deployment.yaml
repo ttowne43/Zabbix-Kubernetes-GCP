@@ -1,0 +1,34 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: /snap/kompose/1/./kompose-linux-amd64 convert
+    kompose.version: 1.18.0 (06a2e56)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: zabbix-server
+  name: zabbix-server
+spec:
+  replicas: 1
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        io.kompose.service: zabbix-server
+    spec:
+      containers:
+      - env:
+        - name: DB_SERVER_HOST
+          value: zabbix-mysql
+        - name: MYSQL_PASSWORD
+          value: zabbix
+        - name: MYSQL_USER
+          value: root
+        image: zabbix/zabbix-server-mysql:alpine-latest
+        name: zabbix-server
+        ports:
+        - containerPort: 10051
+        resources: {}
+      restartPolicy: Always
+status: {}

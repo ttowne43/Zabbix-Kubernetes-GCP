@@ -1,0 +1,32 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: /snap/kompose/1/./kompose-linux-amd64 convert
+    kompose.version: 1.18.0 (06a2e56)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: zabbix-server-agent
+  name: zabbix-server-agent
+spec:
+  replicas: 1
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        io.kompose.service: zabbix-server-agent
+    spec:
+      containers:
+      - env:
+        - name: ZBX_HOSTNAME
+          value: Zabbix server
+        - name: ZBX_SERVER_HOST
+          value: zabbix-server
+        image: zabbix/zabbix-agent:alpine-latest
+        name: zabbix-server-agent
+        ports:
+        - containerPort: 10050
+        resources: {}
+      restartPolicy: Always
+status: {}
