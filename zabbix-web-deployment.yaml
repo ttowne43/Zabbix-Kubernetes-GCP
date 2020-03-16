@@ -20,9 +20,9 @@ spec:
       containers:
       - env:
         - name: DB_SERVER_HOST
-          value: zabbix-mysql
+          value: 10.118.80.2
         - name: MYSQL_PASSWORD
-          value: zabbix
+          value: pas6375NHqvpohJd
         - name: MYSQL_USER
           value: root
         - name: PHP_TZ
