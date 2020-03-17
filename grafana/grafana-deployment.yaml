@@ -18,7 +18,10 @@ spec:
         io.kompose.service: grafana
     spec:
       containers:
-      - image: grafana/grafana:latest
+      - env:
+        - name: GF_INSTALL_PLUGINS
+          value: "alexanderzobnin-zabbix-app"
+        image: grafana/grafana:latest
         name: grafana
         ports:
         - containerPort: 3000
