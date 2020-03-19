@@ -23,7 +23,9 @@ spec:
           value: Zabbix server
         - name: ZBX_SERVER_HOST
           value: zabbix-server
-        image: zabbix/zabbix-agent:alpine-latest
+        - name: ZBX_PASSIVESERVERS
+          value: 0.0.0.0/0
+        image: zabbix/zabbix-agent2:alpine-latest
         name: zabbix-server-agent
         ports:
         - containerPort: 10050
