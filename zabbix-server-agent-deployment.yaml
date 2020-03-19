@@ -25,7 +25,9 @@ spec:
           value: zabbix-server
         - name: ZBX_PASSIVESERVERS
           value: 0.0.0.0/0
-        image: zabbix/zabbix-agent2:alpine-latest
+        - name: ZBX_ENABLEREMOTECOMMANDS
+          value: "1"
+        image: zabbix/zabbix-agent:alpine-latest
         name: zabbix-server-agent
         ports:
         - containerPort: 10050
