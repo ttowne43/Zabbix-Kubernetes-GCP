@@ -28,17 +28,17 @@ spec:
         image: zabbix/zabbix-server-mysql:centos-latest
         name: zabbix-server
 
-        volumeMounts:
-        - mountPath: /var/lib/zabbix/externalscripts
-          name: var-lib-zabbix-vol
+        #        volumeMounts:
+        #        - mountPath: /var/lib/zabbix/externalscripts
+        #  name: var-lib-zabbix-vol
 
         ports:
         - containerPort: 10051
         resources: {}
       restartPolicy: Always
-      volumes:
-      - name: var-lib-zabbix-vol
-        gcePersistentDisk:
-          pdName: var-lib-zabbix
-          fsType: ext4
+      #      volumes:
+      #- name: var-lib-zabbix-vol
+      #  gcePersistentDisk:
+      #    pdName: var-lib-zabbix
+      #    fsType: ext4
 status: {}
