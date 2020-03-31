@@ -8,4 +8,4 @@ gcloud container clusters get-credentials cluster-1 --zone northamerica-northeas
 kubectl apply -f zabbix-server-agent-deployment.yaml,zabbix-server-agent-service.yaml,zabbix-server-deployment.yaml,zabbix-server-service.yaml,zabbix-web-deployment.yaml,zabbix-web-service.yaml -n development
 kubectl apply -f grafana/grafana-service.yaml,grafana/grafana-deployment.yaml -n test
 kubectl apply -f kubernetes.yaml -n production
-kubectl expose deployment zabbix-web --type=LoadBalancer --name=zabbix-web-lb --port=80 --target-port=80 -n development
+kubectl expose deployment zabbix-web --type=LoadBalancer --name=zabbix-web-lb --port=443 --target-port=443 -n development
