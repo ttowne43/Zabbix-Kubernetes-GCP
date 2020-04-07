@@ -4,12 +4,14 @@
 $script = <<SCRIPT
 #yum update -y
 #yum install docker -y
+sed -i.bak '/swap/d' /etc/fstab
+
 dnf config-manager --add-repo=https://download.docker.com/linux/centos/docker-ce.repo
 dnf -y install docker-ce --nobest
 
 #systemctl enable docker
 #systemctl start docker
-sed -i.bak "\@swap@d" /etc/fstab
+#sed -i.bak '/swap/d' /etc/fstab
 swapoff -a
 rm -f /swapfile
 
@@ -56,7 +58,7 @@ ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
 
 
 Vagrant.configure("2") do |config|
-(0..9).each do |i|
+(0..1).each do |i|
   ##### DEFINE VM #####
   config.vm.define "node-#{i}" do |config|
   config.vm.hostname = "node-#{i}"
