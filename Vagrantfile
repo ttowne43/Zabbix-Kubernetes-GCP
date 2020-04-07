@@ -3,7 +3,10 @@
 
 $script = <<SCRIPT
 #yum update -y
-yum install docker -y
+#yum install docker -y
+dnf config-manager --add-repo=https://download.docker.com/linux/centos/docker-ce.repo
+dnf -y install docker-ce --nobest
+
 #systemctl enable docker
 #systemctl start docker
 sed -i.bak "\@swap@d" /etc/fstab
@@ -53,11 +56,11 @@ ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
 
 
 Vagrant.configure("2") do |config|
-(0..3).each do |i|
+(0..9).each do |i|
   ##### DEFINE VM #####
   config.vm.define "node-#{i}" do |config|
   config.vm.hostname = "node-#{i}"
-  config.vm.box = "centos/7"
+  config.vm.box = "centos/8"
   config.vm.box_check_update = false
 #  config.vm.network "private_network", ip: "192.168.202.1#{i}"
 #  config.vm.storage_pool_name "nvme"
