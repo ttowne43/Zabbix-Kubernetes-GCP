@@ -8,7 +8,7 @@
 #sudo chown $(id -u):$(id -g) $HOME/.kube/config
 #kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
 #ON NODES
-#for x in `seq 3 9`; do vagrant ssh node-$x -c 'sudo kubeadm join 192.168.202.190:6443...';done
+#for x in `seq 1 9`; do vagrant ssh node-$x -c 'sudo ';done
 $script = <<SCRIPT
 sed -i.bak '/swap/d' /etc/fstab
 
@@ -52,7 +52,7 @@ ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
 
 
 Vagrant.configure("2") do |config|
-(0..1).each do |i|
+(0..9).each do |i|
   ##### DEFINE VM #####
   config.vm.define "node-#{i}" do |config|
   config.vm.hostname = "node-#{i}"
