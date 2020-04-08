@@ -1,28 +1,22 @@
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
-
+#
+#POSTINSTALL
+#sudo kubeadm init --pod-network-cidr=10.244.0.0/16
+#mkdir -p $HOME/.kube
+#sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+#sudo chown $(id -u):$(id -g) $HOME/.kube/config
+#kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+#ON NODES
+#for x in `seq 3 9`; do vagrant ssh node-$x -c 'sudo kubeadm join 192.168.202.190:6443...';done
 $script = <<SCRIPT
-#yum update -y
-#yum install docker -y
 sed -i.bak '/swap/d' /etc/fstab
 
 dnf config-manager --add-repo=https://download.docker.com/linux/centos/docker-ce.repo
 dnf -y install docker-ce --nobest
 
-#systemctl enable docker
-#systemctl start docker
-#sed -i.bak '/swap/d' /etc/fstab
 swapoff -a
 rm -f /swapfile
-
-#cat <<EOF > /etc/hosts
-#127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
-#::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
-#192.168.202.10 node-0
-#192.168.202.11 node-1
-#192.168.202.12 node-2
-#192.168.202.13 node-3
-#EOF
 
 cat <<EOF > /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
@@ -64,8 +58,6 @@ Vagrant.configure("2") do |config|
   config.vm.hostname = "node-#{i}"
   config.vm.box = "centos/8"
   config.vm.box_check_update = false
-#  config.vm.network "private_network", ip: "192.168.202.1#{i}"
-#  config.vm.storage_pool_name "nvme"
   config.vm.provision "shell", inline: $script
   config.vm.provider :libvirt do |v|
     v.management_network_name = "vagrant-libvirt"
