@@ -11,7 +11,3 @@ spec:
     io.kompose.service: zabbix-web
   sessionAffinity: None
   type: LoadBalancer
-status:
-  loadBalancer:
-    ingress:
-    - ip: 35.215.12.211 

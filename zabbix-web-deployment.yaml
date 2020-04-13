@@ -29,7 +29,7 @@ spec:
           value: America/Toronto
         - name: ZBX_SERVER_HOST
           value: zabbix-server
-        image: zabbix/zabbix-web-nginx-mysql:alpine-latest
+        image: us.gcr.io/ttowne-sc-lab/alpine-web-nginx-mysql-sc:latest
         name: zabbix-web
         ports:
         - containerPort: 80
