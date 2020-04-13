@@ -1,0 +1,72 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+#POSTINSTALL
+#sudo kubeadm init --pod-network-cidr=10.244.0.0/16
+#mkdir -p $HOME/.kube
+#sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+#sudo chown $(id -u):$(id -g) $HOME/.kube/config
+#kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+#ON NODES
+#for x in `seq 1 9`; do vagrant ssh node-$x -c 'sudo ';done
+$script = <<SCRIPT
+sed -i.bak '/swap/d' /etc/fstab
+
+dnf config-manager --add-repo=https://download.docker.com/linux/centos/docker-ce.repo
+dnf -y install docker-ce --nobest
+
+swapoff -a
+rm -f /swapfile
+
+cat <<EOF > /etc/yum.repos.d/kubernetes.repo
+[kubernetes]
+name=Kubernetes
+baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+EOF
+yum install -y kubelet kubeadm kubectl
+systemctl enable docker
+systemctl start docker
+systemctl enable kubelet
+systemctl start kubelet
+
+setenforce 0
+cat <<EOF > /etc/selinux/config
+SELINUX=disabled
+SELINUXTYPE=targeted
+EOF
+
+cat << EOF | sudo tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-ip6tables = 1
+net.bridge.bridge-nf-call-iptables = 1
+EOF
+sudo sysctl --system
+
+SCRIPT
+
+
+ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
+
+
+Vagrant.configure("2") do |config|
+(0..9).each do |i|
+  ##### DEFINE VM #####
+  config.vm.define "node-#{i}" do |config|
+  config.vm.hostname = "node-#{i}"
+  config.vm.box = "centos/8"
+  config.vm.box_check_update = false
+  config.vm.provision "shell", inline: $script
+  config.vm.provider :libvirt do |v|
+    v.management_network_name = "vagrant-libvirt"
+    v.management_network_address = "192.168.202.0/24"
+    v.memory = 2048
+    v.cpus = 4
+    v.storage_pool_name = "nvme"
+    end
+  end
+end
+end
+
