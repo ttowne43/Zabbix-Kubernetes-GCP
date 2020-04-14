@@ -17,6 +17,7 @@ spec:
     port: 443
     targetPort: 443
   selector:
-    io.kompose.service: zabbix-web
+    run: zabbix-web
+  type: LoadBalancer
 status:
   loadBalancer: {}
