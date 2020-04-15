@@ -5,7 +5,8 @@ gcloud beta container --project "ttowne-sc-lab" clusters create "cluster-1" --zo
 cd ~/zabbix-docker
 kubectl apply -f namespace-dev.yaml,namespace-test.yaml,namespace-prod.yaml
 gcloud container clusters get-credentials cluster-1 --zone northamerica-northeast1-c --project ttowne-sc-lab
-kubectl apply -f zabbix-server-agent-deployment.yaml,zabbix-server-agent-service.yaml,zabbix-server-deployment.yaml,zabbix-server-service.yaml,zabbix-web-deployment.yaml,zabbix-web-service.yaml -n development
+kubectl apply -f zabbix-server-agent-deployment.yaml,zabbix-server-agent-service.yaml,zabbix-server-deployment.yaml,zabbix-server-service.yaml,zabbix-web-deployment.yaml -n development
 kubectl apply -f grafana/grafana-service.yaml,grafana/grafana-deployment.yaml -n test
-kubectl apply -f kubernetes.yaml -n production
-kubectl expose deployment zabbix-web --type=LoadBalancer --name=zabbix-web-lb --port=443 --target-port=443 -n development
+#kubectl apply -f kubernetes.yaml -n production
+#kubectl expose deployment zabbix-web --type=LoadBalancer --name=zabbix-web-lb --port=443 --target-port=443 -n development
+kubectl apply -f zabbix-web-service1.yaml,zabbix-lb-ingress.yaml -n development
