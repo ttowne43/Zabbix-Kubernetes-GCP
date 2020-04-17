@@ -9,7 +9,7 @@ metadata:
     io.kompose.service: zabbix-web
   name: zabbix-web
 spec:
-  replicas: 3
+  replicas: 1
   strategy: {}
   template:
     metadata:
@@ -37,3 +37,21 @@ spec:
         resources: {}
       restartPolicy: Always
 status: {}
+
+---
+apiVersion: "autoscaling/v2beta1"
+kind: "HorizontalPodAutoscaler"
+metadata:
+  name: "zabbix-hpa-xbcl"
+spec:
+  scaleTargetRef:
+    kind: Deployment
+    name: zabbix-web
+    apiVersion: extensions/v1beta1
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+  - type: "Resource"
+    resource:
+      name: "cpu"
+      targetAverageUtilization: 80
