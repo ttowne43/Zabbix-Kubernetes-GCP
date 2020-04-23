@@ -27,7 +27,7 @@ spec:
           value: 0.0.0.0/0
         - name: ZBX_ENABLEREMOTECOMMANDS
           value: "1"
-        image: us.gcr.io/ttowne-sc-lab/alpine-zabbix-agent-sc
+        image: us.gcr.io/keystone-infrastructure/alpine-zabbix-agent-sc
         name: zabbix-server-agent
         ports:
         - containerPort: 10050
