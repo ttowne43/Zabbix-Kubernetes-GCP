@@ -9,7 +9,7 @@ metadata:
     io.kompose.service: zabbix-server
   name: zabbix-server
 spec:
-  replicas: 1
+  replicas: 3
   strategy: {}
   template:
     metadata:
