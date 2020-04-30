@@ -1,0 +1,31 @@
+# USAGE (on single server):
+# docker-compose up -d
+# OR (on docker swarm cluster)
+# docker stack deploy --compose-file docker-compose.yml zabbixstack
+version: '3'
+services:
+  zabbix-mysql:
+    image: mysql:5.7
+    container_name: zabbix-mysql
+    ports:
+      - '3306:3306'
+    environment:
+      MYSQL_ROOT_PASSWORD: zabbix
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+#    user: mysql
+  zabbix-proxy-mysql:
+    image: zabbix/zabbix-proxy-mysql:alpine-latest
+    container_name: zabbix-proxy-mysql
+    environment:
+      DB_SERVER_HOST: "zabbix-mysql"
+      MYSQL_USER: root
+      MYSQL_PASSWORD: zabbix
+      ZBX_PROXYMODE: 1
+    ports:
+      - '10051:10051'
+    links:
+      - zabbix-mysql
+    depends_on:
+      - zabbix-mysql
+
