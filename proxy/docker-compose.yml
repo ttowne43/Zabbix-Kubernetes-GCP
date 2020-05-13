@@ -12,17 +12,22 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: zabbix
     volumes:
-      - ./mysql-data:/var/lib/mysql
+      - /home/scadmin/zabbix-proxy/mysql-data:/var/lib/mysql
 #    user: mysql
   zabbix-proxy-mysql:
-    image: zabbix/zabbix-proxy-mysql:alpine-latest
+    image: zabbix/zabbix-proxy-mysql:alpine-4.4-latest
     container_name: zabbix-proxy-mysql
     environment:
       DB_SERVER_HOST: "zabbix-mysql"
       MYSQL_USER: root
       MYSQL_PASSWORD: zabbix
       ZBX_PROXYMODE: 1
-      ZBX_SERVER_HOST: 34.95.63.229
+      ZBX_SERVER_HOST: 34.95.62.144
+      ZBX_TLSPSKIDENTITY: agent001
+      ZBX_TLSPSKFILE: zabbix_proxy.psk
+      ZBX_TLSACCEPT: psk
+    volumes:
+      - /home/scadmin/zabbix-proxy/var-lib-zabbix-enc:/var/lib/zabbix/enc:ro
     ports:
       - '10051:10051'
     links:
